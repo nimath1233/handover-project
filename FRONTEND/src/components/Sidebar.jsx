@@ -12,7 +12,6 @@ export default function Sidebar() {
         { name: 'Books Inventory', path: '/books', icon: BookOpen },
         { name: 'Students', path: '/students/view', icon: Users },
         { name: 'Suppliers', path: '/suppliers/view', icon: Briefcase },
-        { name: 'Notices', path: '/notices/view', icon: Megaphone },
         { name: 'Circulation', path: '/circulation', icon: Repeat },
     ];
 

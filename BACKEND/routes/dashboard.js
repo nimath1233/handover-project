@@ -2,7 +2,6 @@ const router = require("express").Router();
 const Book = require("../models/Book");
 const Transaction = require("../models/Transaction");
 const Student = require("../models/Student");
-const Notice = require("../models/Notice");
 
 // Get dashboard summary data
 router.route("/summary").get(async (req, res) => {
@@ -13,8 +12,7 @@ router.route("/summary").get(async (req, res) => {
             issuedCount,
             overdueCount,
             newStudents,
-            recentTx,
-            recentNotices
+            recentTx
         ] = await Promise.all([
             // 1. Total Books (Sum of quantity, defaulting to 1 if missing)
             Book.aggregate([
@@ -46,13 +44,7 @@ router.route("/summary").get(async (req, res) => {
             // 5. Recent Transactions
             Transaction.find()
                 .sort({ createdAt: -1 })
-                .limit(4),
-                
-            // 6. Recent Notices (Exclude coverImage to keep payload small)
-            Notice.find()
-                .select("-coverImage")
-                .sort({ isPinned: -1, createdAt: -1 })
-                .limit(3)
+                .limit(4)
         ]);
 
         const totalBooksCount = booksResult.length > 0 ? booksResult[0].totalBooks : 0;
@@ -65,7 +57,7 @@ router.route("/summary").get(async (req, res) => {
                 overdueBooks: overdueCount
             },
             recentTx: recentTx,
-            recentNotices: recentNotices
+            recentNotices: []
         });
 
     } catch (err) {

@@ -2,6 +2,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
 const cors = require("cors");
+const path = require("path");
 require("dotenv").config(); // Best to keep this at the very top
 
 const app = express();
@@ -18,9 +19,6 @@ app.use("/api/students", studentRouter);
 const supplierRouter = require("./routes/suppliers.js");
 app.use("/api/suppliers", supplierRouter);
 
-const noticeRouter = require("./routes/notices.js");
-app.use("/api/notices", noticeRouter);
-
 const bookRouter = require("./routes/books.js");
 app.use("/api/books", bookRouter);
 
@@ -35,6 +33,14 @@ app.use("/api/dashboard", dashboardRouter);
 
 const settingsRouter = require("./routes/settings.js");
 app.use("/api/settings", settingsRouter);
+
+// Serve frontend static files from React build directory
+app.use(express.static(path.join(__dirname, "../FRONTEND/dist")));
+
+// Catch-all route to serve the React SPA index.html
+app.use((req, res) => {
+    res.sendFile(path.join(__dirname, "../FRONTEND/dist/index.html"));
+});
 
 const URL = process.env.MONGODB_URL;
 

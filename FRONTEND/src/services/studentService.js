@@ -1,7 +1,8 @@
 import axios from "axios";
+import { BASE_URL } from "./config.js";
 
 // Change this to your backend API
-const API_URL = "http://localhost:8070/api/students";
+const API_URL = `${BASE_URL}/api/students`;
 
 // Get all students
 export const getStudents = () => axios.get(API_URL);

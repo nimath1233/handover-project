@@ -9,9 +9,7 @@ import SupplierList from "./pages/suppliers/SupplierList.jsx";
 import AddSupplier from "./pages/suppliers/AddSupplier.jsx";
 import EditSupplier from "./pages/suppliers/EditSupplier.jsx";
 
-import NoticeList from "./pages/notices/NoticeList.jsx";
-import AddNotice from "./pages/notices/AddNotice.jsx";
-import EditNotice from "./pages/notices/EditNotice.jsx";
+
 
 import BookList from "./pages/books/BookList.jsx";
 import AddBook from './pages/books/AddBook.jsx';
@@ -29,9 +27,7 @@ import RoleRoute from "./components/RoleRoute.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 
 import Layout from "./components/Layout.jsx";
-import StudentLayout from "./components/StudentLayout.jsx";
-import StudentDashboard from "./pages/student/StudentDashboard.jsx";
-import StudentBookDetail from "./pages/student/StudentBookDetail.jsx";
+
 
 export default function App() {
   return (
@@ -58,10 +54,7 @@ export default function App() {
                   <Route path="/suppliers/add" element={<AddSupplier />} />
                   <Route path="/suppliers/edit/:id" element={<EditSupplier />} />
 
-                  {/* Notice Routes */}
-                  <Route path="/notices/view" element={<NoticeList />} />
-                  <Route path="/notices/add" element={<AddNotice />} />
-                  <Route path="/notices/edit/:id" element={<EditNotice />} />
+
 
                   {/* Book Routes */}
                   <Route path="/books" element={<BookList />} />
@@ -84,20 +77,7 @@ export default function App() {
             } />
           </Route>
 
-          {/* Student Area */}
-          <Route element={<RoleRoute allowedRoles={['Student', 'student']} />}>
-             <Route path="/student/*" element={
-                <StudentLayout>
-                   <Routes>
-                      <Route path="/home" element={<StudentDashboard />} />
-                      <Route path="/book/:id" element={<StudentBookDetail />} />
-                      
-                      {/* Fallback for student routes */}
-                      <Route path="*" element={<Navigate to="/student/home" replace />} />
-                   </Routes>
-                </StudentLayout>
-             }/>
-          </Route>
+
 
         </Routes>
       </BrowserRouter>

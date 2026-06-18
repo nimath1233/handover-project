@@ -43,6 +43,12 @@ export default function EditStudent() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        if (!/^07\d{8}$/.test(formData.phone)) {
+            alert("Invalid phone number");
+            return;
+        }
+
         setIsLoading(true);
         try {
             await updateStudent(id, formData);

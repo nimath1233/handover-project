@@ -1,13 +1,12 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { updateBook, getBook } from "../../services/bookService.js";
 import { useNavigate, useParams } from "react-router-dom";
-import { BookOpen, UploadCloud, Save } from 'lucide-react';
+import { BookOpen, Save } from 'lucide-react';
 
 export default function EditBook() {
     const navigate = useNavigate();
     const { id } = useParams();
     const [isLoading, setIsLoading] = useState(false);
-    const fileInputRef = useRef(null);
 
     const [formData, setFormData] = useState({
         title: "",
@@ -17,8 +16,7 @@ export default function EditBook() {
         quantity: 1,
         shelfLocation: "",
         supplier: "",
-        description: "",
-        coverImage: ""
+        description: ""
     });
 
     useEffect(() => {
@@ -38,46 +36,7 @@ export default function EditBook() {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handleImageChange = (e) => {
-        if (e.target.files && e.target.files[0]) {
-            const file = e.target.files[0];
-            if (file.size > 5 * 1024 * 1024) {
-                alert("File size exceeds 5MB limit.");
-                return;
-            }
-            const reader = new FileReader();
-            reader.onloadend = () => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement("canvas");
-                    const MAX_WIDTH = 800;
-                    const MAX_HEIGHT = 600;
-                    let width = img.width;
-                    let height = img.height;
 
-                    if (width > height) {
-                        if (width > MAX_WIDTH) {
-                            height *= MAX_WIDTH / width;
-                            width = MAX_WIDTH;
-                        }
-                    } else {
-                        if (height > MAX_HEIGHT) {
-                            width *= MAX_HEIGHT / height;
-                            height = MAX_HEIGHT;
-                        }
-                    }
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext("2d");
-                    ctx.drawImage(img, 0, 0, width, height);
-                    const compressedImg = canvas.toDataURL("image/jpeg", 0.7);
-                    setFormData({ ...formData, coverImage: compressedImg });
-                };
-                img.src = reader.result;
-            };
-            reader.readAsDataURL(file);
-        }
-    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -222,34 +181,7 @@ export default function EditBook() {
                         />
                     </div>
 
-                    {/* Cover Image Upload Area */}
-                    <div>
-                        <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: '#374151', marginBottom: '0.5rem' }}>Book Cover Image</label>
-                        <div 
-                            onClick={() => fileInputRef.current.click()}
-                            style={{ border: '2px dashed #cbd5e1', borderRadius: '0.75rem', padding: formData.coverImage ? '1rem' : '3rem 2rem', textAlign: 'center', backgroundColor: '#f8fafc', cursor: 'pointer' }}
-                        >
-                            {formData.coverImage ? (
-                                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                                    <img src={formData.coverImage} alt="Cover Preview" style={{ maxHeight: '200px', objectFit: 'contain', marginBottom: '1rem', borderRadius: '0.5rem' }} />
-                                    <p style={{ color: '#3b82f6', fontSize: '0.875rem', fontWeight: 600 }}>Click to change image</p>
-                                </div>
-                            ) : (
-                                <>
-                                    <UploadCloud size={32} color="#94a3b8" style={{ margin: '0 auto 1rem' }} />
-                                    <p style={{ color: '#475569', fontWeight: 600, marginBottom: '0.25rem' }}>Click to upload</p>
-                                    <p style={{ color: '#94a3b8', fontSize: '0.75rem' }}>PNG, JPG or JPEG (max. 5MB)</p>
-                                </>
-                            )}
-                            <input 
-                                type="file"
-                                accept="image/png, image/jpeg, image/jpg"
-                                ref={fileInputRef}
-                                onChange={handleImageChange}
-                                style={{ display: 'none' }}
-                            />
-                        </div>
-                    </div>
+
 
                     {/* Actions */}
                     <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1rem', paddingTop: '2rem', borderTop: '1px solid #f3f4f6', gap: '1rem' }}>

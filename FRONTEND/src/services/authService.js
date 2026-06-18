@@ -1,6 +1,7 @@
 import axios from "axios";
+import { BASE_URL } from "./config.js";
 
-const API_URL = "http://localhost:8070/api/auth";
+const API_URL = `${BASE_URL}/api/auth`;
 
 export const registerStaff = async (data) => {
     const res = await axios.post(`${API_URL}/register`, data);
@@ -13,24 +14,6 @@ export const registerStaff = async (data) => {
 
 export const loginStaff = async (email, password) => {
     const res = await axios.post(`${API_URL}/login`, { email, password });
-    if (res.data.token) {
-        localStorage.setItem("token", res.data.token);
-        localStorage.setItem("user", JSON.stringify(res.data.user));
-    }
-    return res.data;
-};
-
-export const registerStudent = async (data) => {
-    const res = await axios.post(`${API_URL}/student/register`, data);
-    if (res.data.token) {
-        localStorage.setItem("token", res.data.token);
-        localStorage.setItem("user", JSON.stringify(res.data.user));
-    }
-    return res.data;
-};
-
-export const loginStudent = async (email, password) => {
-    const res = await axios.post(`${API_URL}/student/login`, { email, password });
     if (res.data.token) {
         localStorage.setItem("token", res.data.token);
         localStorage.setItem("user", JSON.stringify(res.data.user));

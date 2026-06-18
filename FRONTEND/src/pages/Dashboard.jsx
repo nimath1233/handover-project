@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getDashboardSummary } from "../services/dashboardService.js";
-import { Book, BookOpen, Users, AlertCircle, Calendar, Megaphone, Rocket, RefreshCw, Archive } from 'lucide-react';
+import { Book, BookOpen, Users, AlertCircle } from 'lucide-react';
 
 export default function Dashboard() {
     const [isLoading, setIsLoading] = useState(true);
@@ -12,7 +12,6 @@ export default function Dashboard() {
         overdueBooks: 0
     });
     const [recentTx, setRecentTx] = useState([]);
-    const [recentNotices, setRecentNotices] = useState([]);
 
     useEffect(() => {
         const loadDashboardData = async () => {
@@ -22,7 +21,6 @@ export default function Dashboard() {
 
                 setMetrics(data.metrics);
                 setRecentTx(data.recentTx);
-                setRecentNotices(data.recentNotices);
 
             } catch (error) {
                 console.error("Error loading dashboard data:", error);
@@ -40,16 +38,7 @@ export default function Dashboard() {
         return "Issued";
     };
 
-    const getCategoryIcon = (category) => {
-        switch (category) {
-            case "New Arrival": return <Rocket size={18} color="#3b82f6" />;
-            case "Maintenance": return <RefreshCw size={18} color="#f59e0b" />;
-            case "Event": return <Calendar size={18} color="#10b981" />;
-            case "Archived": return <Archive size={18} color="#6b7280" />;
-            case "News":
-            default: return <Megaphone size={18} color="#f59e0b" />;
-        }
-    };
+
 
     if (isLoading) {
         return <div style={{ padding: '3rem', textAlign: 'center', color: '#6b7280' }}>Loading real-time dashboard data...</div>;
@@ -119,7 +108,7 @@ export default function Dashboard() {
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
                 
                 {/* Left: Recent Transactions */}
-                <div style={{ flex: '1 1 60%', backgroundColor: 'white', borderRadius: '1rem', padding: '2rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
+                <div style={{ flex: '1 1 100%', backgroundColor: 'white', borderRadius: '1rem', padding: '2rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #f1f5f9', paddingBottom: '1rem', marginBottom: '1rem' }}>
                         <div>
                             <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#0f172a' }}>Recent Transactions</h3>
@@ -170,36 +159,6 @@ export default function Dashboard() {
                         })}
                     </div>
                 </div>
-
-                {/* Right: Notices / Announcements */}
-                <div style={{ flex: '1 1 30%', backgroundColor: 'white', borderRadius: '1rem', padding: '2rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
-                    <div style={{ borderBottom: '1px solid #f1f5f9', paddingBottom: '1rem', marginBottom: '1.5rem' }}>
-                        <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#0f172a' }}>Internal Notices</h3>
-                        <p style={{ color: '#64748b', fontSize: '0.875rem' }}>Important library updates</p>
-                    </div>
-
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                        {recentNotices.length === 0 && <p style={{ color: '#94a3b8', padding: '1rem', textAlign: 'center' }}>No active notices.</p>}
-                        
-                        {recentNotices.map(notice => (
-                            <div key={notice._id} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                                <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                    {getCategoryIcon(notice.category)}
-                                </div>
-                                <div>
-                                    <h4 style={{ fontSize: '0.875rem', fontWeight: 600, color: '#0f172a', marginBottom: '0.25rem' }}>{notice.title}</h4>
-                                    <p style={{ fontSize: '0.8125rem', color: '#64748b', lineHeight: 1.4, marginBottom: '0.5rem', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-                                        {notice.content}
-                                    </p>
-                                    <p style={{ fontSize: '0.65rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 600, letterSpacing: '0.05em' }}>
-                                        {new Date(notice.publishDate).toLocaleDateString(undefined, {month:'short', day:'2-digit'})} • {notice.author}
-                                    </p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
             </div>
         </div>
     );

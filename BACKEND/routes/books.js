@@ -3,7 +3,7 @@ let Book = require("../models/Book");
 
 // Create (Add new book)
 router.route("/").post((req, res) => {
-    const { title, author, isbn, category, quantity, shelfLocation, supplier, description, coverImage } = req.body;
+    const { title, author, isbn, category, quantity, shelfLocation, supplier, description } = req.body;
 
     const newBook = new Book({
         title,
@@ -13,8 +13,7 @@ router.route("/").post((req, res) => {
         quantity,
         shelfLocation,
         supplier,
-        description,
-        coverImage
+        description
     });
 
     newBook.save()
@@ -42,7 +41,7 @@ router.route("/").get((req, res) => {
 // Update (Edit book info)
 router.route("/:id").put(async (req, res) => {
     let bookId = req.params.id;
-    const { title, author, isbn, category, quantity, shelfLocation, supplier, description, coverImage } = req.body;
+    const { title, author, isbn, category, quantity, shelfLocation, supplier, description } = req.body;
 
     const updateBook = {
         title,
@@ -52,8 +51,7 @@ router.route("/:id").put(async (req, res) => {
         quantity,
         shelfLocation,
         supplier,
-        description,
-        coverImage
+        description
     };
 
     await Book.findByIdAndUpdate(bookId, updateBook)

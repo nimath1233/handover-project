@@ -31,9 +31,6 @@ const bookSchema = new Schema({
     },
     description: {
         type: String
-    },
-    coverImage: {
-        type: String // We'll store this as a string URL or placeholder for now
     }
 }, { timestamps: true });
 

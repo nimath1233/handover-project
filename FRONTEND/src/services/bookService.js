@@ -1,6 +1,7 @@
 import axios from "axios";
+import { BASE_URL } from "./config.js";
 
-const API_URL = "http://localhost:8070/api/books";
+const API_URL = `${BASE_URL}/api/books`;
 
 export const getBooks = () => axios.get(API_URL);
 export const getBook = (id) => axios.get(`${API_URL}/${id}`);

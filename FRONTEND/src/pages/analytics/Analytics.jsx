@@ -2,11 +2,10 @@ import React, { useState, useEffect, useRef } from "react";
 import { getBooks } from "../../services/bookService.js";
 import { getStudents } from "../../services/studentService.js";
 import { getSuppliers } from "../../services/supplierService.js";
-import { getNotices } from "../../services/noticeService.js";
 import html2pdf from "html2pdf.js";
 import { getTransactions } from "../../services/circulationService.js";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar, CartesianGrid, Legend } from 'recharts';
-import { Download, Calendar as CalendarIcon, MoreHorizontal, Book, Users, Truck, MessageSquare, Repeat } from 'lucide-react';
+import { Download, Calendar as CalendarIcon, MoreHorizontal, Book, Users, Truck, Repeat } from 'lucide-react';
 
 export default function Analytics() {
     const [isLoading, setIsLoading] = useState(true);
@@ -18,7 +17,7 @@ export default function Analytics() {
     const [totalBorrows, setTotalBorrows] = useState(0);
     const [totalStudents, setTotalStudents] = useState(0);
     const [totalSuppliers, setTotalSuppliers] = useState(0);
-    const [totalNotices, setTotalNotices] = useState(0);
+
     const reportRef = useRef(null);
 
     const COLORS = ['#14b8a6', '#94a3b8', '#e2e8f0', '#f59e0b', '#3b82f6'];
@@ -26,19 +25,17 @@ export default function Analytics() {
     useEffect(() => {
         const fetchAnalytics = async () => {
             try {
-                const [booksRes, txRes, stuRes, supRes, notRes] = await Promise.all([
+                const [booksRes, txRes, stuRes, supRes] = await Promise.all([
                     getBooks(), 
                     getTransactions(),
                     getStudents(),
-                    getSuppliers(),
-                    getNotices()
+                    getSuppliers()
                 ]);
                 const books = booksRes.data;
                 const transactions = txRes.data;
                 
                 setTotalStudents(stuRes.data.length || 0);
                 setTotalSuppliers(supRes.data.length || 0);
-                setTotalNotices(notRes.data.length || 0);
 
                 // 1. Calculate Monthly Borrowing Trends
                 const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -147,8 +144,7 @@ export default function Analytics() {
         { name: 'Books', count: totalBooksCount },
         { name: 'Transactions', count: totalBorrows },
         { name: 'Members', count: totalStudents },
-        { name: 'Suppliers', count: totalSuppliers },
-        { name: 'Notices', count: totalNotices }
+        { name: 'Suppliers', count: totalSuppliers }
     ];
 
     return (
@@ -279,7 +275,7 @@ export default function Analytics() {
             </div>
 
             {/* Overall System Summary KPI Strip */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem' }}>
                 <div style={{ backgroundColor: 'white', padding: '1.25rem', borderRadius: '1rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
                     <div style={{ backgroundColor: '#f0fdfa', padding: '0.75rem', borderRadius: '0.75rem', color: '#14b8a6' }}>
                         <Book size={24} />
@@ -314,15 +310,6 @@ export default function Analytics() {
                     <div>
                         <p style={{ color: '#64748b', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Suppliers</p>
                         <h3 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#0f172a', lineHeight: 1 }}>{totalSuppliers.toLocaleString()}</h3>
-                    </div>
-                </div>
-                <div style={{ backgroundColor: 'white', padding: '1.25rem', borderRadius: '1rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                    <div style={{ backgroundColor: '#fef2f2', padding: '0.75rem', borderRadius: '0.75rem', color: '#ef4444' }}>
-                        <MessageSquare size={24} />
-                    </div>
-                    <div>
-                        <p style={{ color: '#64748b', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Live Notices</p>
-                        <h3 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#0f172a', lineHeight: 1 }}>{totalNotices.toLocaleString()}</h3>
                     </div>
                 </div>
             </div>
